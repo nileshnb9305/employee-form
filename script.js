@@ -1,11 +1,19 @@
-// Employee Data Store
-let employees = [
+// Default Initial Data
+const defaultEmployees = [
     { id: "101", name: "John Doe", gender: "Male", salary: 50000 },
     { id: "102", name: "Jane Smith", gender: "Female", salary: 62000 },
     { id: "103", name: "Alex Johnson", gender: "Other", salary: 55000 },
     { id: "104", name: "Sarah Williams", gender: "Female", salary: 75000 },
     { id: "105", name: "Michael Brown", gender: "Male", salary: 48000 }
 ];
+
+// Employee Data Store (Load from localStorage or defaults)
+let employees = JSON.parse(localStorage.getItem("employees")) || defaultEmployees;
+
+// Function to save data to localStorage
+function saveToLocalStorage() {
+    localStorage.setItem("employees", JSON.stringify(employees));
+}
 
 // State Management
 let editingId = null;
@@ -16,11 +24,12 @@ const totalEmployeesEl = document.getElementById("totalEmployees");
 const totalSalaryEl = document.getElementById("totalSalary");
 const addBtn = document.getElementById("addBtn");
 const employeeIDInput = document.getElementById("employeeID");
+const searchInput = document.getElementById("searchInput");
 
 // Function to render employee table
-function renderTable() {
+function renderTable(dataToRender = employees) {
     employeeTableBody.innerHTML = "";
-    employees.forEach(employee => {
+    dataToRender.forEach(employee => {
         const row = document.createElement("tr");
         row.innerHTML = `
             <td>${employee.id}</td>
@@ -52,6 +61,7 @@ function updateSummary() {
 function deleteEmployee(id) {
     if (editingId === id) resetForm();
     employees = employees.filter(emp => emp.id !== id);
+    saveToLocalStorage(); // Save changes
     renderTable();
     console.log(`Employee ${id} deleted.`);
 }
@@ -124,7 +134,18 @@ document.getElementById("employeeForm").addEventListener("submit", function(e) {
             console.log("New employee added:", newEmployee);
         }
         
+        saveToLocalStorage(); // Save changes
         renderTable();
         resetForm();
     }
+});
+
+// Search functionality
+searchInput.addEventListener("input", (e) => {
+    const searchTerm = e.target.value.toLowerCase();
+    const filteredEmployees = employees.filter(emp => 
+        emp.name.toLowerCase().includes(searchTerm) || 
+        emp.id.toString().toLowerCase().includes(searchTerm)
+    );
+    renderTable(filteredEmployees);
 });

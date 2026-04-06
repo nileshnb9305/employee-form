@@ -143,7 +143,44 @@ button:active {
 
 .table-container {
     overflow-x: auto;
-    padding: 0;
+    padding: 1.5rem; /* Re-added padding for the card */
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.table-header h2 {
+    font-size: 1.25rem;
+    color: var(--text-main);
+}
+
+.search-box {
+    position: relative;
+    max-width: 300px;
+    width: 100%;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.6rem 2.8rem 0.6rem 1rem;
+    font-size: 0.9rem;
+    background: #f8fafc;
+}
+
+.search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: var(--text-muted);
 }
 
 table {
